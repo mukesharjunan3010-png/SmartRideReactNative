@@ -14,7 +14,9 @@ const DJANGO_PORT = 8000;
 // Expo Go runs on the same Wi-Fi as your PC, and Expo already knows the PC's IP
 // (hostUri = "192.168.x.x:8081"), so Django is expected at that IP on port 8000.
 function guessBase() {
-  const fromEnv = process.env.EXPO_PUBLIC_API_URL;
+  const fromEnv =
+  process.env.EXPO_PUBLIC_API_URL ||
+  'https://smartridepython-production.up.railway.app/api';
   if (fromEnv) return fromEnv.replace(/\/+$/, '');
 
   const hostUri = Constants.expoConfig?.hostUri || Constants.expoGoConfig?.debuggerHost || '';
